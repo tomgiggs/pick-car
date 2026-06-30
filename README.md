@@ -57,70 +57,63 @@ pick-car/
 ### 前置条件
 
 - 已安装对应 CLI 工具（Claude Code / OpenClaw / Codex 之一）
-- 节点环境正常
+- Node.js >= 18
 
-### 方式一：Claude Code 安装
+### 方式一：快速安装（推荐）
 
 ```bash
-# 1. 进入项目目录
-cd /path/to/pick-car
+npx skills add tomgiggs/pick-car
+```
 
-# 2. 创建软链接到 Claude Code 的 skills 目录
-# Linux / macOS:
+自动从 GitHub 拉取仓库并安装为 skill。
+
+### 方式二：克隆安装
+
+```bash
+# 1. 克隆仓库
+git clone https://github.com/tomgiggs/pick-car.git
+cd pick-car
+
+# 2. Claude Code
 mkdir -p ~/.claude/skills
 ln -sf "$(pwd)" ~/.claude/skills/pick-car
 
-# 3. 检查是否生效
+# 3. 验证
 ls -la ~/.claude/skills/pick-car
 # 应显示: pick-car -> /path/to/pick-car
 ```
 
 **注意事项：**
 - 软链接必须在 Claude Code **启动前**创建好，否则需要重启才能识别
-- 软链接路径直接指向项目根目录（SKILL.md 所在的目录）
-- 如果 `~/.claude/skills/` 不存在，先创建
 - 软链接名称 `pick-car` 必须和 SKILL.md 中的 `name` 字段一致
 
-### 方式二：OpenClaw 安装
+### 方式三：OpenClaw 安装
 
 ```bash
-# 1. 安装 openclaw（如果尚未安装）
-npm install -g openclaw
+# 1. 克隆仓库
+git clone https://github.com/tomgiggs/pick-car.git
 
 # 2. 添加 skill
 openclaw skill add /path/to/pick-car
 
-# 3. 列出已安装的 skill
+# 3. 验证
 openclaw skill list
 ```
 
-**注意事项：**
-- OpenClaw 会自动处理 skill 发现路径，不需要手动创建软链接
-- 如果 SKILL.md 中 `name` 字段名被占用，用 `--force` 覆盖
-
-### 方式三：Codex 安装
+### 方式四：Codex 安装
 
 ```bash
-# 1. 将 skill 复制或链接到 Codex 的 skills 目录
-# Codex 默认读取 ~/.agents/skills/ 下的技能
+# 1. 克隆仓库
+git clone https://github.com/tomgiggs/pick-car.git
+
+# 2. 创建软链接
 mkdir -p ~/.agents/skills
-ln -sf "$(pwd)" ~/.agents/skills/pick-car
-
-# 2. 验证
-ls -la ~/.agents/skills/pick-car
+ln -sf "$(pwd)/pick-car" ~/.agents/skills/pick-car
 ```
 
-**注意事项：**
-- Codex 的 skill 目录因版本不同可能为 `~/.codex/skills/` 或 `~/.agents/skills/`，请查阅对应版本文档
-- 部分 Codex 版本需要重启终端会话才能识别新 skill
+**注意：** Codex skill 目录可能为 `~/.codex/skills/`，请根据版本调整。
 
-### 验证安装是否成功
-
-```bash
-# 检查 skill 文件结构是否完整
-ls ~/.claude/skills/pick-car/
-# 应至少有: SKILL.md  sub-skills/  knowledge/
-```
+### 验证安装
 
 然后在对应的 CLI 中触发 skill：
 
@@ -229,4 +222,8 @@ A：文件头标注了 `last-updated`。超 3 个月未更新的数据，skill �
 
 ## License
 
-MIT
+MIT © [tomgiggs](https://github.com/tomgiggs)
+
+本项目采用 MIT 协议开源。你可以在遵守协议条款的前提下自由使用、修改和分发本项目的代码。
+
+完整协议见 [LICENSE](./LICENSE) 文件。
