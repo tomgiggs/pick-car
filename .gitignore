@@ -1,0 +1,5 @@
+.claude/
+# 环境变量（API key 等敏感信息，只保留 .env.example 模板）
+.env
+.env.local
+CLAUDE.md

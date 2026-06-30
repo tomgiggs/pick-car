@@ -1,0 +1,26 @@
+{
+  "name": "pick-car",
+  "version": "1.0.0",
+  "description": "AI-powered car buying assistant skill — installs to Claude Code / OpenClaw / Codex",
+  "keywords": [
+    "claude-code-skill",
+    "car-buying",
+    "pick-car",
+    "auto-review"
+  ],
+  "homepage": "https://github.com/your-username/pick-car",
+  "license": "MIT",
+  "author": "",
+  "type": "module",
+  "bin": {
+    "pick-car": "./bin/install.js"
+  },
+  "files": [
+    "bin/",
+    "skills/",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}
